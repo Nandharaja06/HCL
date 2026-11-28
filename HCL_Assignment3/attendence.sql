@@ -1,0 +1,2 @@
+create table attendence;
+attendence_id int primary key, employee_id int not null,attendence_percentage decimal (10,2) check (attendence_percentage between  0 to 100),attendence_status varchar(20) default 'present';
