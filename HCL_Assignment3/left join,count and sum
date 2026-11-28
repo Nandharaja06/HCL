@@ -1,0 +1,8 @@
+SELECT
+    customers.customer_name,
+    COUNT(orders.order_id) AS order_count,
+    FORMAT(COALESCE(SUM(orders.amount), 0), 2) AS total_spending
+FROM customers
+LEFT JOIN orders
+ON customers.customer_id = orders.customer_id
+GROUP BY customers.customer_id, customers.customer_name;
